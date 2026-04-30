@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<title>Result Portal</title>
+	</head>
+
+	<body>
+
+		<h2>Student Result Portal</h2>
+
+		<input type="text" id="roll" placeholder="Enter Roll Number">
+
+		<button onclick="getResult()">Get Result</button>
+
+		<p id="output"></p>
+
+		<script>
+
+			function getResult()
+			
+			{
+
+				let roll=document.getElementById("roll").value;
+	
+				fetch("http://localhost:9090/result?roll="+roll)
+
+				.then(response=>response.json())
+
+				.then(data=>
+				{
+
+					document.getElementById("output").innerHTML=
+					"Name: "+data.name+
+					"<br>CGPA: "+data.cgpa+
+					"<br>Status: "+data.status;
+
+				}
+				);
+
+			}
+
+		</script>
+
+	</body>
+
+</html>
